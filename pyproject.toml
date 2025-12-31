@@ -1,0 +1,7 @@
+[project]
+name = "socket"
+version = "0.1.0"
+description = "Computer Networks Basics"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
