@@ -14,12 +14,15 @@ server.bind((HOST, PORT))
 
 # Listen
 server.listen(1)
-print(f"Server is listening on \n\t\t{HOST}:{PORT}\n\t\t127.0.0.1:{PORT}")
+print(f"Server is listening on \n{HOST}:{PORT}\n127.0.0.1:{PORT}")
 
 client_sock, client_addr = server.accept()
 print(f"Client Connected from {client_addr}")
 
-client_sock.sendall(b"Hello\n")
+buffer = client_sock.recv(1024)
+print(f"Data received from client: {buffer.decode()}")
+
+client_sock.sendall(b"Hello from server!!\n\n\n")
 print("Data sent to the client")
 print("Closing server...")
 sleep(2)
